@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="590" height="480" viewBox="0 0 590 480" fill="none" role="img" aria-labelledby="title">
+<title id="title">FIG 01 / TAPIR — Ingeniería de software</title>
+<defs><clipPath id="frame"><rect width="590" height="480" rx="22"/></clipPath></defs>
+<g clip-path="url(#frame)">
+      <defs>
+        <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0v24" stroke="#8eb79d" stroke-opacity=".15"/></pattern>
+        <pattern id="lines" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(36)"><path d="M0 0v5" stroke="#adbd99" stroke-opacity=".3" stroke-width="2"/></pattern>
+        <linearGradient id="body" x1="117" y1="132" x2="390" y2="391" gradientUnits="userSpaceOnUse"><stop stop-color="#b8d5a4"/><stop offset="1" stop-color="#3d6c53"/></linearGradient>
+        <linearGradient id="head" x1="401" y1="133" x2="515" y2="295" gradientUnits="userSpaceOnUse"><stop stop-color="#d6f5a5"/><stop offset="1" stop-color="#76a87a"/></linearGradient>
+        <radialGradient id="halo"><stop stop-color="#395c46"/><stop offset="1" stop-color="#142d25"/></radialGradient>
+      </defs>
+      <path fill="url(#halo)" d="M0 0h590v480H0z"/><path fill="url(#grid)" d="M0 0h590v480H0z"/>
+      <g stroke="#8cb99e" stroke-opacity=".36">
+        <circle cx="302" cy="240" r="171" stroke-dasharray="3 6"/><circle cx="302" cy="240" r="145"/><circle cx="302" cy="240" r="119"/>
+        <path d="M29 90h99l32 32m397-31h-90l-39 40M30 394h73l44-44m410 50h-92l-33-33M35 240h522M302 67v352M69 104v273m454-273v273" stroke-dasharray="5 6"/>
+        <path d="M29 110V90h20m488 1h20v20M30 374v20h20m487 6h20v-20M63 240h12m-6-6v12m448 0h12m-6-6v12M296 93h12m-6-6v12m-6 294h12m-6-6v12"/>
+      </g>
+      <g transform="translate(4 8)" stroke-linejoin="round">
+        <path d="m190 155 64-31 92 17-13 62-38 28-34 2-68 105v34h-42l-1-57 15-31-15-25-25 20 13-42 22-47Z" fill="url(#body)" stroke="#c1dfa7" stroke-width="1.7"/>
+        <path d="m190 155 64-31 92 17-38 33-55-12-85 29 26-36Z" fill="#c5dfa3" fill-opacity=".57"/>
+        <path d="m125 279 13-42 22-47 93-28 55 12-17 18-46-1-49 47-33 1-13 20Z" fill="url(#lines)"/>
+        <path d="m263 237 57-6-17 54-64 5-9 21 25 61h-41l-23-47Z" fill="#294e3c" stroke="#aace98" stroke-width="1.4"/>
+        <path d="m411 255 13 48 31 64h-43l-30-47Z" fill="#456f53" stroke="#aace98" stroke-width="1.5"/>
+        <path d="m351 143 25 4 13 28-1-25-3-23c15-2 23 6 29 19 26 9 42 22 57 42 24 26 37 52 37 82l-22-4c-8-22-20-30-43-30-20 1-31-8-44-25l7 47-42 82 15 26h-40l-15-72Z" fill="url(#head)" stroke="#d7f1b6" stroke-width="1.8"/>
+        <path d="m416 142 9-16c7 3 11 11 11 25Z" fill="#7ea97a" stroke="#bddb9e" stroke-width="1.4"/>
+        <path d="m350 149 8 110-25 104-9-69Z" fill="#719b75" stroke="#d5efb2" stroke-width="1.4"/>
+        <path d="m359 260 26-69 13 20 8 47-42 82 15 26h-40Z" fill="#395e48" fill-opacity=".73"/>
+        <path d="m413 147 22 19 10 27 26-5m-26 5 17 34 33 8m-131 105 20-72 22-10m-162 30 28-30 39-6m-145 63 29-21 35-28" stroke="#e3f8c4" stroke-opacity=".45"/>
+        <path d="m433 193 15 2 6 10-13-1Z" fill="#162e24" stroke="#e4f8bb" stroke-width="1.4"/>
+        <path d="M104 211h84l33-31h66m-158 60h63l42-39h75m-221 68h98l56-49h70" stroke="#173629" stroke-width="8"/>
+        <path d="M104 211h84l33-31h66m-158 60h63l42-39h75m-221 68h98l56-49h70" stroke="#d7f99f" stroke-width="2"/>
+        <circle cx="104" cy="211" r="4.5" fill="#173629" stroke="#d7f99f" stroke-width="2"/>
+<circle cx="129" cy="240" r="4.5" fill="#173629" stroke="#d7f99f" stroke-width="2"/>
+<circle cx="88" cy="269" r="4.5" fill="#173629" stroke="#d7f99f" stroke-width="2"/>
+<circle cx="287" cy="180" r="4.5" fill="#173629" stroke="#d7f99f" stroke-width="2"/>
+<circle cx="309" cy="201" r="4.5" fill="#173629" stroke="#d7f99f" stroke-width="2"/>
+<circle cx="312" cy="220" r="4.5" fill="#173629" stroke="#d7f99f" stroke-width="2"/>
+      </g>
+      <g stroke="#d7f99f" stroke-opacity=".7"><path d="M83 139h40l24 24m322 163 24 24h32"/><circle cx="82" cy="139" r="3"/><circle cx="526" cy="350" r="3"/></g>
+    </g>
+<rect x=".5" y=".5" width="589" height="479" rx="21.5" stroke="#29473e"/>
+<rect x="423" y="24" width="142" height="30" rx="15" fill="#19372b" stroke="#547462"/>
+<circle cx="436" cy="39" r="3" fill="#d2f7a1"/>
+<path d="M24 431.5h542" stroke="#547462"/>
+<g fill="#d4e4d9" font-family="IBM Plex Mono, DejaVu Sans Mono, monospace" font-size="12" letter-spacing=".6">
+  <text x="24" y="43">FIG 01 / TAPIR</text>
+  <text x="450" y="43" fill="#e1fabe">SISTEMA ACTIVO</text>
+  <text x="24" y="456">INGENIERÍA DE SOFTWARE</text>
+  <text x="566" y="456" text-anchor="end">24°47′ S / 65°25′ O</text>
+</g></svg>

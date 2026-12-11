@@ -1,0 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Manrope', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --color-paper: #f6f7ef;
+  --color-pine: #142d25;
+  --color-moss: #365d48;
+  --color-ink-soft: #42534a;
+  --color-line: #d3dbce;
+  --color-lime: #d2f7a1;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body { @apply bg-paper font-sans text-pine; }
+  :focus-visible { outline: 2px solid #7550bc; outline-offset: 4px; }
+  #contacto :focus-visible { outline-color: var(--color-lime); }
+  ::selection { background: var(--color-lime); color: var(--color-pine); }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+}
+
+@layer components {
+  .wrap { width: min(100% - 3rem, 1280px); margin-inline: auto; }
+  .button { @apply inline-flex min-h-12 items-center justify-center gap-2.5 rounded-lg px-4 py-2.5 text-sm font-extrabold motion-safe:transition-colors; }
+  .nav-link { @apply flex min-h-11 items-center gap-2 text-sm font-bold hover:text-moss hover:underline hover:underline-offset-4; }
+  .hero-title { font-size: clamp(2.4rem, 4.55vw, 4.35rem); line-height: 1.045; letter-spacing: -.064em; text-wrap: pretty; }
+  .section-title { font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.09; letter-spacing: -.055em; font-weight: 800; text-wrap: pretty; }
+  .card-title { @apply text-xl font-extrabold leading-tight tracking-[-.025em]; }
+  .section-pad { @apply py-14 md:py-[76px]; }
+  .field { @apply flex min-w-0 flex-col gap-2 text-sm font-bold text-[#f6f8ef]; }
+  .field :is(input, textarea) { @apply w-full min-h-11 rounded-lg border border-[#658374] bg-pine px-3 py-2.5 text-base font-medium text-white placeholder:text-[#bbcec1]; }
+  .field textarea { resize: vertical; }
+  .case-board { background-color: #e5ede1; background-image: radial-gradient(#a8bbae 1px, transparent 1px); background-size: 15px 15px; }
+  .skip-link { @apply absolute top-2 left-2 z-20 -translate-y-[150%] rounded bg-pine px-4 py-3 text-white focus:translate-y-0; }
+  @media (max-width: 480px) { .wrap { width: calc(100% - 2rem); } }
+}

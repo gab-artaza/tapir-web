@@ -1,0 +1,10 @@
+{
+  "description": "Sitio de Tapir Tecnologías para empresas e instituciones que buscan sistemas web a medida, automatización de procesos y soporte técnico continuo en Salta.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
