@@ -98,30 +98,50 @@ function CaseDiagram() {
   </div>
 }
 function ContactForm() {
-  const [draft, setDraft] = useState('')
   const [feedback, setFeedback] = useState('')
-  const draftField = useRef<HTMLTextAreaElement>(null)
-  function prepare(event: FormEvent<HTMLFormElement>) {
+  const [sending, setSending] = useState(false)
+  async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
-    const data = new FormData(event.currentTarget)
-    const [name, company, need] = ['nombre', 'empresa', 'consulta'].map(key => String(data.get(key)).trim())
-    if (!name || !company || !need) { setFeedback('Completá los tres campos para preparar tu consulta.'); return }
-    setDraft(`Hola, Tapir Tecnologías:\n\nSoy ${name}, de ${company}. Me gustaría conversar sobre lo siguiente:\n\n${need}`)
-    setFeedback('Consulta preparada. Todavía no se envió.')
+    const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY?.trim()
+    if (!accessKey) {
+      setFeedback('El formulario no está configurado. Falta la clave de Web3Forms.')
+      return
+    }
+    setSending(true)
+    setFeedback('')
+    const form = event.currentTarget
+    const formData = new FormData(form)
+    formData.set('access_key', accessKey)
+    try {
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: formData,
+      })
+      const result = await response.json()
+      if (response.ok && result.success) {
+        form.reset()
+        setFeedback('Consulta enviada correctamente.')
+      } else {
+        setFeedback(result.message || 'No se pudo enviar la consulta.')
+      }
+    } catch {
+      setFeedback('No se pudo conectar. Intentá nuevamente.')
+    } finally {
+      setSending(false)
+    }
   }
-  async function copy() {
-    try { await navigator.clipboard.writeText(draft); setFeedback('Consulta copiada.') }
-    catch { draftField.current?.focus(); draftField.current?.select(); setFeedback('El texto está seleccionado para que puedas copiarlo.') }
-  }
-  return <form onSubmit={prepare} onInput={() => { if (draft) setDraft(''); if (feedback) setFeedback('') }} className="rounded-2xl border border-[#486658] bg-[#203b30] p-5 sm:p-7">
+  const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY?.trim() || ''
+  return <form onSubmit={submit} onInput={() => { if (feedback) setFeedback('') }} className="rounded-2xl border border-[#486658] bg-[#203b30] p-5 sm:p-7">
+    <input type="hidden" name="access_key" value={accessKey} />
+    <input type="hidden" name="subject" value="Nueva consulta desde la web Tapir" />
+    <input type="hidden" name="from_name" value="Web Tapir" />
     <div className="grid gap-4 sm:grid-cols-2">
       <label className="field">Nombre<input name="nombre" autoComplete="name" placeholder="Tu nombre" required maxLength={120} /></label>
       <label className="field">Empresa<input name="empresa" autoComplete="organization" placeholder="Tu empresa" required maxLength={160} /></label>
     </div>
     <label className="field mt-4">¿Qué necesitás resolver?<textarea name="consulta" placeholder="Contanos brevemente sobre tu proceso o sistema…" required rows={4} maxLength={3000} /></label>
-    <button type="submit" className="button mt-5 bg-lime text-pine hover:bg-[#e1ffb8]">Preparar consulta <Icon name="arrow" /></button>
-    <p className="mt-3 text-sm text-[#d5e4d8]">El formulario prepara un borrador para copiar. No envía ni guarda tus datos.</p>
-    {draft && <div className="mt-4"><label className="field">Borrador<textarea ref={draftField} readOnly value={draft} rows={5} /></label><button type="button" onClick={copy} className="button mt-3 border border-[#a0b8a9] text-white hover:bg-[#315244]">Copiar consulta <Icon name="copy" size={17} /></button></div>}
+    <button type="submit" disabled={sending} className="button mt-5 bg-lime text-pine hover:bg-[#e1ffb8] disabled:cursor-not-allowed disabled:opacity-60">{sending ? 'Enviando…' : 'Enviar consulta'} <Icon name="arrow" /></button>
+    <p className="mt-3 text-sm text-[#d5e4d8]">Tus datos se enviarán a Web3Forms para gestionar la consulta.</p>
     <p role="status" className="text-sm text-[#e1fabe] not-empty:mt-3">{feedback}</p>
   </form>
 }
