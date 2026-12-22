@@ -24,6 +24,8 @@ Después de cambiar `.env.local`, reiniciar el servidor de Vite.
 
 - `nombre`: nombre del remitente.
 - `empresa`: empresa u organización.
+- `correo`: correo electrónico del remitente.
+- `telefono`: teléfono de contacto.
 - `consulta`: necesidad o proceso a resolver.
 - `access_key`: clave de Web3Forms.
 - `subject` y `from_name`: datos ocultos usados para identificar el correo generado.
@@ -40,6 +42,8 @@ Después de cambiar `.env.local`, reiniciar el servidor de Vite.
 
 1. Crear o verificar `.env.local`.
 2. Ejecutar `npm run dev`.
-3. Completar los tres campos y enviar.
+3. Completar nombre, empresa, correo electrónico, teléfono y consulta y enviar.
 4. Confirmar la recepción en Web3Forms y el mensaje visible en la página.
 5. Probar también un envío sin conexión o con una clave inválida para verificar el manejo de errores.
+
+Todos los campos visibles son obligatorios. El formulario informa los campos vacíos y valida el formato del correo electrónico antes de realizar el envío.

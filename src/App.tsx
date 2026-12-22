@@ -100,8 +100,36 @@ function CaseDiagram() {
 function ContactForm() {
   const [feedback, setFeedback] = useState('')
   const [sending, setSending] = useState(false)
+  const [errors, setErrors] = useState<Record<string, string>>({})
+
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
+    const form = event.currentTarget
+    const formData = new FormData(form)
+    const requiredFields = [
+      ['nombre', 'Ingresá tu nombre.'],
+      ['empresa', 'Ingresá tu empresa.'],
+      ['correo', 'Ingresá tu correo electrónico.'],
+      ['telefono', 'Ingresá tu teléfono.'],
+      ['consulta', 'Contanos qué necesitás resolver.'],
+    ] as const
+    const nextErrors: Record<string, string> = {}
+
+    for (const [name, message] of requiredFields) {
+      if (!String(formData.get(name) ?? '').trim()) nextErrors[name] = message
+    }
+
+    const email = String(formData.get('correo') ?? '').trim()
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      nextErrors.correo = 'Ingresá un correo electrónico válido.'
+    }
+
+    setErrors(nextErrors)
+    if (Object.keys(nextErrors).length) {
+      setFeedback('Revisá los campos marcados antes de enviar.')
+      return
+    }
+
     const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY?.trim()
     if (!accessKey) {
       setFeedback('El formulario no está configurado. Falta la clave de Web3Forms.')
@@ -109,8 +137,6 @@ function ContactForm() {
     }
     setSending(true)
     setFeedback('')
-    const form = event.currentTarget
-    const formData = new FormData(form)
     formData.set('access_key', accessKey)
     try {
       const response = await fetch('https://api.web3forms.com/submit', {
@@ -131,15 +157,42 @@ function ContactForm() {
     }
   }
   const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY?.trim() || ''
-  return <form onSubmit={submit} onInput={() => { if (feedback) setFeedback('') }} className="rounded-2xl border border-[#486658] bg-[#203b30] p-5 sm:p-7">
+  return <form noValidate onSubmit={submit} onInput={event => {
+    const target = event.target
+    if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement) {
+      if (target.name && errors[target.name]) {
+        setErrors(current => {
+          const next = { ...current }
+          delete next[target.name]
+          return next
+        })
+      }
+    }
+    if (feedback) setFeedback('')
+  }} className="rounded-2xl border border-[#486658] bg-[#203b30] p-5 sm:p-7">
     <input type="hidden" name="access_key" value={accessKey} />
     <input type="hidden" name="subject" value="Nueva consulta desde la web Tapir" />
     <input type="hidden" name="from_name" value="Web Tapir" />
     <div className="grid gap-4 sm:grid-cols-2">
-      <label className="field">Nombre<input name="nombre" autoComplete="name" placeholder="Tu nombre" required maxLength={120} /></label>
-      <label className="field">Empresa<input name="empresa" autoComplete="organization" placeholder="Tu empresa" required maxLength={160} /></label>
+      <div>
+        <label className="field">Nombre<input name="nombre" autoComplete="name" placeholder="Tu nombre" required maxLength={120} aria-invalid={Boolean(errors.nombre)} aria-describedby={errors.nombre ? 'nombre-error' : undefined} /></label>
+        {errors.nombre && <p id="nombre-error" className="mt-2 text-sm text-[#ffc2ba]">{errors.nombre}</p>}
+      </div>
+      <div>
+        <label className="field">Empresa<input name="empresa" autoComplete="organization" placeholder="Tu empresa" required maxLength={160} aria-invalid={Boolean(errors.empresa)} aria-describedby={errors.empresa ? 'empresa-error' : undefined} /></label>
+        {errors.empresa && <p id="empresa-error" className="mt-2 text-sm text-[#ffc2ba]">{errors.empresa}</p>}
+      </div>
+      <div>
+        <label className="field">Correo electrónico<input type="email" name="correo" autoComplete="email" inputMode="email" placeholder="tu@correo.com" required maxLength={254} aria-invalid={Boolean(errors.correo)} aria-describedby={errors.correo ? 'correo-error' : undefined} /></label>
+        {errors.correo && <p id="correo-error" className="mt-2 text-sm text-[#ffc2ba]">{errors.correo}</p>}
+      </div>
+      <div>
+        <label className="field">Teléfono<input type="tel" name="telefono" autoComplete="tel" inputMode="tel" placeholder="Tu teléfono" required maxLength={50} aria-invalid={Boolean(errors.telefono)} aria-describedby={errors.telefono ? 'telefono-error' : undefined} /></label>
+        {errors.telefono && <p id="telefono-error" className="mt-2 text-sm text-[#ffc2ba]">{errors.telefono}</p>}
+      </div>
     </div>
-    <label className="field mt-4">¿Qué necesitás resolver?<textarea name="consulta" placeholder="Contanos brevemente sobre tu proceso o sistema…" required rows={4} maxLength={3000} /></label>
+    <label className="field mt-4">¿Qué necesitás resolver?<textarea name="consulta" placeholder="Contanos brevemente sobre tu proceso o sistema…" required rows={4} maxLength={3000} aria-invalid={Boolean(errors.consulta)} aria-describedby={errors.consulta ? 'consulta-error' : undefined} /></label>
+    {errors.consulta && <p id="consulta-error" className="mt-2 text-sm text-[#ffc2ba]">{errors.consulta}</p>}
     <button type="submit" disabled={sending} className="button mt-5 bg-lime text-pine hover:bg-[#e1ffb8] disabled:cursor-not-allowed disabled:opacity-60">{sending ? 'Enviando…' : 'Enviar consulta'} <Icon name="arrow" /></button>
     <p className="mt-3 text-sm text-[#d5e4d8]">Tus datos se enviarán a Web3Forms para gestionar la consulta.</p>
     <p role="status" className="text-sm text-[#e1fabe] not-empty:mt-3">{feedback}</p>
